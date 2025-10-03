@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para Gaby ✨ — de Steven</title>
+  <meta name="description" content="Un detalle digital hecho con cariño." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{ --bg1:#0f1021; --bg2:#1b1e3c; --bg3:#19233a; --accent:#ff5ea3; --accent2:#7cf6f9; --glass:rgba(255,255,255,.08); --border:rgba(255,255,255,.18); --text:#e9ecf2; --muted:#b6c0d7; --ok:#92ffb6; }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif; color:var(--text); overflow-x:hidden; background: radial-gradient(1200px 800px at 80% -10%, #2b305a 0%, transparent 60%), linear-gradient(120deg,var(--bg1),var(--bg2) 50%,var(--bg3)); animation:bgshift 18s ease-in-out infinite alternate;}
+    @keyframes bgshift{from{filter:hue-rotate(0)}to{filter:hue-rotate(12deg)}}
+    .wrap{min-height:100%; display:grid; place-items:center; padding:24px}
+    .card{width:min(980px,95vw); backdrop-filter:saturate(160%) blur(14px); background:var(--glass); border:1px solid var(--border); border-radius:28px; padding:28px; position:relative; box-shadow:0 10px 45px rgba(0,0,0,.35)}
+    .badge{position:absolute; top:-14px; left:24px; background:linear-gradient(135deg,var(--accent),#ffb86b); color:white; padding:8px 14px; border-radius:999px; font-weight:700; letter-spacing:.3px; box-shadow:0 6px 22px rgba(0,0,0,.25)}
+    header{display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+    .title{display:flex; align-items:center; gap:16px}
+    .logo{width:54px; height:54px; display:grid; place-items:center; border-radius:14px; background:linear-gradient(135deg,var(--accent),var(--accent2)); box-shadow:0 8px 24px rgba(255,94,163,.45)}
+    .logo svg{filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+    h1{margin:0; font-family:"Playfair Display",serif; font-size:clamp(28px,4vw,44px); line-height:1.08}
+    .muted{color:var(--muted); font-size:14px}
+
+    .hero{margin:14px 0 4px; border-radius:22px; overflow:hidden; position:relative; background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0)); border:1px solid var(--border)}
+    .hero-inner{display:grid; grid-template-columns:1fr; gap:22px; padding:22px}
+
+    .type{font-size:clamp(16px,1.9vw,20px); line-height:1.7; min-height:110px}
+    .type .cursor{display:inline-block; width:10px; background:currentColor; animation:blink 1.1s steps(1,end) infinite}
+    @keyframes blink{50%{opacity:0}}
+
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px}
+    .btn{appearance:none; border:none; cursor:pointer; font-weight:700; letter-spacing:.2px; padding:12px 18px; border-radius:14px; transition:.25s transform ease,.25s opacity ease,.25s background ease; display:inline-flex; align-items:center; gap:10px}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),#ffb86b); color:#12121a; box-shadow:0 10px 26px rgba(255,94,163,.35)}
+    .btn.ghost{background:transparent; border:1px dashed var(--border); color:var(--muted)}
+    .btn:hover{transform:translateY(-1px)}
+
+    .letter{margin-top:14px; border-radius:18px; border:1px solid var(--border); padding:18px 20px; background:rgba(0,0,0,.18); max-height:0; overflow:hidden; transform:translateY(8px) scale(.98); opacity:0; transition:transform .8s cubic-bezier(.2,.8,.2,1), opacity .8s ease, max-height .8s ease}
+    .letter.open{max-height:600px; opacity:1; transform:translateY(0) scale(1)}
+    .letter h3{margin:0 0 6px; font-size:22px; font-family:"Playfair Display",serif}
+    .letter p{margin:10px 0; color:#d9e2ff; opacity:0; transform:translateY(8px); transition:opacity .6s ease, transform .6s ease}
+    .letter.open p{opacity:1; transform:translateY(0)}
+    .letter.open p:nth-of-type(2){transition-delay:.08s}
+    .letter.open p:nth-of-type(3){transition-delay:.16s}
+    .letter.open p:nth-of-type(4){transition-delay:.24s}
+    .letter.open p:nth-of-type(5){transition-delay:.32s}
+
+    footer{display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:12px; flex-wrap:wrap}
+    .switch{display:flex; align-items:center; gap:8px}
+    .toggle{inline-size:48px; block-size:28px; border-radius:999px; background:rgba(255,255,255,.18); position:relative; cursor:pointer}
+    .dot{position:absolute; inset:3px auto 3px 3px; inline-size:22px; block-size:22px; border-radius:50%; background:white; transition:.3s ease transform}
+    body.light{--bg1:#f7f8ff; --bg2:#e9ecff; --bg3:#f5f7ff; --glass:rgba(255,255,255,.7); --border:rgba(10,10,50,.09); --text:#12121a; --muted:#4b5563}
+    body.light .dot{transform:translateX(20px)}
+
+    #confetti,#viz,#meteors{position:fixed; inset:0; pointer-events:none}
+    .hearts{pointer-events:none; position:fixed; inset:0; overflow:hidden}
+    .heart{position:absolute; font-size:18px; opacity:.12; animation:float 12s linear infinite}
+    @keyframes float{from{transform:translateY(100vh)} to{transform:translateY(-15vh)}}
+    small.tip{display:block; margin-top:8px; color:var(--muted)}
+    .ok{color:var(--ok)}
+    /* Meteors & Constellation canvases */
+    #meteors,#constellation{position:fixed; inset:0; pointer-events:none}
+    
+    /* Firma animada (trazo) */
+    .signature{margin-top:10px; display:flex; justify-content:flex-end}
+    .signature svg{width:min(260px,40vw); height:auto}
+    .signature path{fill:none; stroke:#ffd1e6; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 2px 6px rgba(255,130,180,.5)); stroke-dasharray:1200; stroke-dashoffset:1200; animation:draw 3.2s ease forwards 0.6s}
+    @keyframes draw{to{stroke-dashoffset:0}}
+  </style>
+</head>
+<body>
+  <audio id="song" src="ACAPELLA OTRA VEZ (Add Instrumental) (1).mp3" preload="auto"></audio>
+  <canvas id="confetti"></canvas>
+  <canvas id="viz"></canvas>
+  <canvas id="meteors"></canvas>
+  <canvas id="constellation"></canvas>
+  <div class="hearts" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="card">
+      <span class="badge">Hecho con cariño</span>
+      <header>
+        <div class="title">
+          <div class="logo" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 21s-7-4.35-9.5-8.06C.83 9.52 2.4 6 5.5 6c1.9 0 3.04 1.2 3.74 2.3.7-1.1 1.84-2.3 3.74-2.3 3.1 0 4.67 3.52 3 6.94C19 16.65 12 21 12 21Z" fill="#fff"/>
+            </svg>
+          </div>
+          <div>
+            <h1>Para Gaby ✨</h1>
+            <div class="muted">Un pequeño detalle digital para alegrarte el día.</div>
+          </div>
+        </div>
+        <div class="muted" id="today"></div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <div class="type" id="typewriter" aria-live="polite"></div>
+            <div class="cta-row">
+              <button class="btn primary" id="revealBtn">Ábrelo ✨</button>
+              <button class="btn ghost" id="musicBtn" aria-pressed="false">▶ Reproducir canción</button>
+            </div>
+            <small class="tip">Presiona <strong>Ábrelo</strong> para revelar la carta y <strong>▶ Reproducir canción</strong> para escuchar tu música personalizada 💖.</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="letter" id="letter">
+        <h3>Una carta, sin prisas 💌</h3>
+        <p>Hola Gaby,</p>
+        <p>No quise dejarlo para luego: hoy quería regalarte un momento bonito. A veces la vida corre tan rápido que olvidamos decir lo esencial: <em>me importas</em>.</p>
+        <p>Admiro tu forma de ver el mundo, la manera en que conviertes lo simple en especial. Cuando sonríes, todo se acomoda un poco. Este detalle es solo un recordatorio de eso que quizá ya sabes: eres luz.</p>
+        <p>Si algún día dudas, vuelve aquí. Voy a estar celebrando tus pasos —grandes o pequeños— y aplaudiendo tus ganas de seguir.</p>
+        <p>Con cariño,<br><strong>Steven</strong></p>
+        <div class="signature" aria-hidden="true">
+        <!-- trazado "Steven" simplificado -->
+        <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid meet">
+          <path d="M20 70 C60 10, 110 10, 120 60 C130 100, 80 95, 78 75 M130 75 C150 60, 170 60, 165 80 C160 100, 140 95, 138 82 M185 55 Q195 40 205 55 T225 55 Q235 40 245 55 M260 80 Q275 55 290 80 M306 55 Q316 40 326 55 T346 55 Q356 40 366 55"/>
+        </svg>
+      </div>
+
+      <p class="muted" id="secret" style="display:none; margin:8px 4px 0; text-align:center">PS: Gaby, si presionas y mantienes el botón por un segundo, aparece este mensaje secreto ✨</p>
+
+      <footer>
+        <div class="muted">Hecho a mano en HTML • STEVEN </div>
+        <div class="switch" role="group" aria-label="Tema">
+          <span class="muted">Tema</span>
+          <div class="toggle" id="toggle"><span class="dot"></span></div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Fecha bonita
+    (function(){const el=document.getElementById('today');const d=new Date();const f=d.toLocaleDateString('es-ES',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});el.textContent=f.charAt(0).toUpperCase()+f.slice(1);})();
+
+    // Corazones flotantes
+    (function hearts(){const wrap=document.querySelector('.hearts');for(let i=0;i<20;i++){const s=document.createElement('div');s.className='heart';s.textContent='❤';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(8+Math.random()*10)+'s';s.style.fontSize=(12+Math.random()*24)+'px';s.style.opacity=.08+Math.random()*.12;s.style.animationDelay=(-Math.random()*10)+'s';wrap.appendChild(s);}})();
+
+    // Typewriter
+    const LINES=['Hoy te regalo un minuto de calma. ','Solo para recordarte lo increíble que eres. ','Y para decirte que el mundo es mejor cuando sonríes. '];
+    const tw=document.getElementById('typewriter');const cursor=document.createElement('span');cursor.className='cursor';cursor.innerHTML='&nbsp;';let li=0,ci=0;function type(){if(li<LINES.length){tw.textContent=LINES.slice(0,li).join('')+LINES[li].slice(0,ci);tw.appendChild(cursor);ci++;if(ci<=LINES[li].length){setTimeout(type,20);}else{li++;ci=0;setTimeout(type,350);}}else{tw.textContent=LINES.join('');tw.appendChild(cursor);}}type();
+
+    // Mostrar carta + confetti
+    const letter=document.getElementById('letter');
+    const revealBtn=document.getElementById('revealBtn');
+    revealBtn.addEventListener('click',()=>{ letter.classList.add('open'); confetti(); meteorShower(); drawConstellation(); setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}),200); });
+    
+    // Long-press para mensaje secreto
+    (function(){ let t; const secret=document.getElementById('secret');
+      const start=()=>{ t=setTimeout(()=>{ secret.style.display='block'; secret.animate([{opacity:0},{opacity:1}],{duration:500,fill:'forwards'}); }, 900); };
+      const clear=()=>{ if(t){ clearTimeout(t); t=null; } };
+      revealBtn.addEventListener('mousedown',start); revealBtn.addEventListener('touchstart',start,{passive:true});
+      ['mouseup','mouseleave','touchend','touchcancel'].forEach(ev=>revealBtn.addEventListener(ev,clear));
+    })();
+
+    // Tema claro/oscuro
+    const toggle=document.getElementById('toggle');toggle.addEventListener('click',()=>{document.body.classList.toggle('light');localStorage.setItem('theme',document.body.classList.contains('light')?'light':'dark');});if(localStorage.getItem('theme')==='light')document.body.classList.add('light');
+
+    // Confetti
+    function confetti(){const c=document.getElementById('confetti');const ctx=c.getContext('2d');const W=c.width=window.innerWidth,H=c.height=window.innerHeight;const N=150;const parts=[];for(let i=0;i<N;i++)parts.push({x:Math.random()*W,y:Math.random()*-H,r:2+Math.random()*4,vx:(-1+Math.random()*2),vy:2+Math.random()*3,a:Math.random()*Math.PI});let t=0,maxT=180;function draw(){ctx.clearRect(0,0,W,H);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.02;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=`hsl(${(p.x/W)*360},100%,60%)`;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r);ctx.restore();if(p.y>H+10)p.y=-10;if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;});t++;if(t<maxT)requestAnimationFrame(draw);else ctx.clearRect(0,0,W,H);}draw();setTimeout(()=>{ctx.clearRect(0,0,W,H)},4000);}
+
+    // Música personalizada
+    let isPlaying=false;const song=document.getElementById('song');document.getElementById('musicBtn').addEventListener('click',function(){if(!isPlaying){song.play();isPlaying=true;this.textContent='⏸ Pausar canción';this.setAttribute('aria-pressed','true');document.querySelector('.card').classList.add('breath');}else{song.pause();isPlaying=false;this.textContent='▶ Reproducir canción';this.setAttribute('aria-pressed','false');document.querySelector('.card').classList.remove('breath');}});
+
+    // Parallax tilt sutil de la tarjeta
+    (function(){const card=document.querySelector('.card'); let rAF=null; function onMove(e){const b=card.getBoundingClientRect(); const x=( (e.clientX|| (e.touches&&e.touches[0].clientX)) - (b.left+b.width/2) )/b.width; const y=( (e.clientY|| (e.touches&&e.touches[0].clientY)) - (b.top+b.height/2) )/b.height; cancelAnimationFrame(rAF); rAF=requestAnimationFrame(()=>{card.style.transform=`rotateX(${(-y*4)}deg) rotateY(${x*6}deg)`;});}
+      function reset(){card.style.transform='rotateX(0) rotateY(0)';}
+      card.addEventListener('mousemove',onMove); card.addEventListener('mouseleave',reset); card.addEventListener('touchmove',onMove,{passive:true}); card.addEventListener('touchend',reset);
+    })();
+
+    // Respiración del borde cuando hay música
+    (function(){const s=document.createElement('style'); s.textContent=`.card.breath{box-shadow:0 10px 45px rgba(255,94,163,.35), 0 0 0 2px rgba(255,94,163,.35) inset; animation:breath 2.2s ease-in-out infinite}.card@keyframes breath{}`; document.head.appendChild(s);})();
+
+    // Meteoritos de corazón nítidos
+    function meteorShower(){ const canvas=document.getElementById('meteors'); const ctx=canvas.getContext('2d'); const DPR=window.devicePixelRatio||1; function resize(){ canvas.width=innerWidth*DPR; canvas.height=innerHeight*DPR; canvas.style.width=innerWidth+'px'; canvas.style.height=innerHeight+'px'; } resize(); const count=28; const meteors=[]; for(let i=0;i<count;i++){ const startX=Math.random()*innerWidth*1.2 - innerWidth*0.1; const startY=-Math.random()*innerHeight*0.4 - 20; const speed=3+Math.random()*3; const angle=Math.PI/3; const vx=Math.cos(angle)*speed*DPR; const vy=Math.sin(angle)*speed*DPR; const size=14+Math.random()*12; meteors.push({x:startX*DPR,y:startY*DPR,vx,vy,size}); } let t=0; (function draw(){ ctx.clearRect(0,0,canvas.width,canvas.height); meteors.forEach(m=>{ m.x+=m.vx; m.y+=m.vy; for(let k=0;k<7;k++){ const alpha=(1-k/7)*0.7; const off=k*9*DPR; drawHeart(ctx, m.x-off*Math.cos(Math.PI/3), m.y-off*Math.sin(Math.PI/3), m.size*(1-k/10), `rgba(255,105,180,${alpha})`);} ctx.save(); ctx.shadowColor='rgba(255,120,200,0.95)'; ctx.shadowBlur=28*DPR; drawHeart(ctx, m.x, m.y, m.size+2, 'rgba(255,60,150,1)'); ctx.restore(); }); t++; if(t<520) requestAnimationFrame(draw); else ctx.clearRect(0,0,canvas.width,canvas.height); })(); }
+    function drawHeart(ctx, x, y, s, color){ ctx.save(); ctx.translate(x,y); const k=s/24; ctx.scale(k,k); ctx.beginPath(); ctx.moveTo(0, -8); ctx.bezierCurveTo(12, -20, 28, -2, 0, 18); ctx.bezierCurveTo(-28, -2, -12, -20, 0, -8); ctx.closePath(); ctx.fillStyle=color; ctx.fill(); ctx.restore(); }
+
+    // Constelación en forma de corazón + nombre
+    function drawConstellation(){ const canvas=document.getElementById('constellation'); const ctx=canvas.getContext('2d'); const DPR=window.devicePixelRatio||1; function resize(){ canvas.width=innerWidth*DPR; canvas.height=innerHeight*DPR; canvas.style.width=innerWidth+'px'; canvas.style.height=innerHeight+'px'; } resize(); const stars=[]; const cx=canvas.width*0.5, cy=canvas.height*0.28; const R=120*DPR; for(let a=0;a<Math.PI*2; a+=Math.PI/24){ const x=cx + R*16*Math.pow(Math.sin(a),3)/16; const y=cy - R*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16; stars.push({x,y}); }
+      let t=0; (function draw(){ ctx.clearRect(0,0,canvas.width,canvas.height); ctx.globalCompositeOperation='lighter'; ctx.strokeStyle='rgba(255,180,220,.6)'; ctx.lineWidth=1.2*DPR; ctx.beginPath(); for(let i=0;i<stars.length-1;i++){ const s=stars[i], n=stars[i+1]; ctx.moveTo(s.x,s.y); ctx.lineTo(n.x,n.y); } ctx.stroke(); stars.forEach((s,i)=>{ ctx.save(); ctx.shadowColor='rgba(255,160,220,.9)'; ctx.shadowBlur=10*DPR; ctx.fillStyle='rgba(255,220,245,.95)'; const pulse=1+0.25*Math.sin((t+i)/6); ctx.beginPath(); ctx.arc(s.x, s.y, 1.8*DPR*pulse, 0, Math.PI*2); ctx.fill(); ctx.restore(); }); t++; if(t<600) requestAnimationFrame(draw); })(); }
+  </script>
+</body>
+</html>
